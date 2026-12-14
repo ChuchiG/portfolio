@@ -3,101 +3,97 @@
 import { motion } from "framer-motion";
 import {
   Zap,
-  TrendingUp,
   Bot,
   MapPin,
   Star,
   PhoneCall,
   CheckCircle,
   Code2,
-  Cpu,
+  Briefcase,
+  Compass,
   ArrowUpRight,
+  ShieldCheck,
 } from "lucide-react";
 
 export default function BentoServices() {
   return (
-    <section id="servicios" className="py-20 md:py-28 relative">
+    <section id="servicios" className="py-16 md:py-24 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        
         {/* Cabecera de Sección */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 mb-4 shadow-sm">
-            <Cpu className="w-3.5 h-3.5 text-[#2563EB]" />
+            <Briefcase className="w-3.5 h-3.5 text-[#2563EB]" />
             <span className="text-xs font-semibold text-blue-800 tracking-wide uppercase font-mono">
-              Servicios Especializados para PYMEs
+              Servicios para PYMEs y Autónomos
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-            Ingeniería web que convierte visitas en clientes reales
+            Webs rápidas y asesoría práctica para conseguir clientes reales
           </h2>
           <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
-            Eliminamos las plantillas pesadas y las tácticas obsoletas. Construimos la ventaja competitiva técnica que tu negocio necesita para liderar su mercado local.
+            Dejo atrás las plantillas pesadas y las soluciones genéricas. Te ayudo a tener una presencia digital rápida, fácil de entender y sin costes ocultos.
           </p>
         </div>
 
-        {/* Grid Bento: 2 columnas balanceadas 50-50 */}
+        {/* Grid Bento: 2 tarjetas superiores + 1 tarjeta ancha de Asesoría */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-          
-          {/* TARJETA 1 (Blanca, 50%): Creación Web desde Cero */}
+          {/* TARJETA 1 (Blanca): Desarrollo Web a Medida y Migraciones */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-9 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between overflow-hidden"
+            className="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-9 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between overflow-hidden"
           >
             <div className="relative z-10">
-              {/* Header de la tarjeta con Badge +185% Presupuestos */}
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-mono font-medium text-slate-700">
                   <Code2 className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>Desarrollo Frontend a Medida</span>
+                  <span>Webs desde cero y migraciones</span>
                 </div>
 
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#10B981] text-xs font-bold tracking-tight">
-                  <TrendingUp className="w-3.5 h-3.5" />
-                  <span>+185% Presupuestos</span>
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Sin plugins ni cuotas</span>
                 </div>
               </div>
 
-              {/* Título de la tarjeta */}
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-3">
-                Creación Web desde Cero
+                Desarrollo Web a Medida y Migraciones
               </h3>
-              
-              <p className="text-slate-600 text-base leading-relaxed mb-8">
-                Desarrollo artesanal con Next.js y React 19. Cero constructores lentos de WordPress, cero vulnerabilidades y cero código inflado. Una infraestructura limpia y duradera pensada para convertir cada clic en contacto directo.
+
+              <p className="text-slate-600 text-base leading-relaxed mb-7">
+                Tanto si empiezas desde cero como si ya tienes un WordPress lento que se rompe con cada actualización, construyo tu web en Next.js para que abra rápido en cualquier móvil y convierta visitas en contactos.
               </p>
 
-              {/* Medidor visual de carga 0.4s */}
-              <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 sm:p-6 mb-8">
+              {/* Comparativa visual de carga */}
+              <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 mb-7">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-[#10B981]" />
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                      Benchmark de velocidad de carga real (LCP)
+                      Experiencia de carga en móvil
                     </span>
                   </div>
                   <span className="text-xs font-mono font-bold text-slate-500">
-                    Móvil 4G
+                    Next.js vs Plantilla
                   </span>
                 </div>
 
-                {/* Barra Tu Web (0.4s) */}
                 <div className="mb-4">
                   <div className="flex justify-between items-center text-xs mb-1.5">
                     <span className="font-bold text-slate-900 flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-                      Tu nueva web a medida
+                      Web a medida sin plugins
                     </span>
-                    <span className="font-extrabold text-[#10B981] font-mono text-sm">
-                      0.4s · Instantáneo
+                    <span className="font-bold text-[#10B981] text-xs">
+                      Apertura inmediata
                     </span>
                   </div>
                   <div className="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
-                      whileInView={{ width: "12%" }}
+                      whileInView={{ width: "16%" }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.8, delay: 0.2 }}
                       className="h-full bg-[#10B981] rounded-full"
@@ -105,21 +101,20 @@ export default function BentoServices() {
                   </div>
                 </div>
 
-                {/* Barra Web Típica Plantilla (4.2s) */}
                 <div>
                   <div className="flex justify-between items-center text-xs mb-1.5">
                     <span className="font-medium text-slate-500 flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-slate-400" />
-                      Media del sector (WordPress / Plantillas genéricas)
+                      Web típica sobrecargada de plugins
                     </span>
-                    <span className="font-semibold text-slate-500 font-mono text-sm">
-                      4.2s · 68% rebote
+                    <span className="font-semibold text-slate-500 text-xs">
+                      Espera y abandonos
                     </span>
                   </div>
                   <div className="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
-                      whileInView={{ width: "88%" }}
+                      whileInView={{ width: "86%" }}
                       viewport={{ once: true }}
                       transition={{ duration: 1, delay: 0.3 }}
                       className="h-full bg-slate-400 rounded-full"
@@ -129,89 +124,87 @@ export default function BentoServices() {
               </div>
             </div>
 
-            {/* Puntos clave / Checklist técnico */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-6 border-t border-slate-100">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
                 <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0" />
-                <span>Next.js App Router puro</span>
+                <span>Código 100% tuyo</span>
               </div>
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
                 <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0" />
-                <span>100/100 Core Web Vitals</span>
+                <span>Diseño adaptado a móvil</span>
               </div>
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
                 <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0" />
-                <span>Conversión directa a llamadas</span>
+                <span>Contacto directo en 1 clic</span>
               </div>
             </div>
           </motion.div>
 
-          {/* TARJETA 2 (Oscura #0F172A, 50%): Posicionamiento SEO & GEO */}
+          {/* TARJETA 2 (Oscura #0F172A): SEO Local y Posicionamiento en IA */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="bg-[#0F172A] rounded-3xl border border-slate-800 p-8 sm:p-9 text-white shadow-xl flex flex-col justify-between relative overflow-hidden group"
+            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+            className="bg-[#0F172A] rounded-3xl border border-slate-800 p-7 sm:p-9 text-white shadow-xl flex flex-col justify-between relative overflow-hidden"
           >
-            {/* Glow de fondo */}
             <div className="absolute top-0 right-0 w-60 h-60 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10">
-              {/* Badge +210% Llamadas */}
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-mono font-medium">
                   <Bot className="w-3.5 h-3.5 text-blue-400" />
-                  <span>GEO & AI Ready</span>
+                  <span>SEO Local & GEO</span>
                 </div>
 
-                <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#10B981] text-xs font-bold tracking-tight">
-                  <TrendingUp className="w-3.5 h-3.5" />
-                  <span>+210% Llamadas</span>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#10B981] text-xs font-bold tracking-tight">
+                  <span>Google Maps + IA</span>
                 </div>
               </div>
 
-              {/* Título */}
-              <h3 className="text-2xl font-extrabold tracking-tight text-white mb-2">
-                Posicionamiento SEO & GEO
+              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+                Posicionamiento Local y en IA
               </h3>
 
-              <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                Optimización para motores de IA (ChatGPT, Perplexity, Google AI Overviews) y Google Maps. Tu negocio recomendado en la primera respuesta.
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                Optimizo la estructura de tu web y su presencia local para que te encuentren cuando buscan en Google Maps o preguntan por un profesional como tú en ChatGPT y Perplexity.
               </p>
 
-              {/* Simulación de respuesta de IA / ChatGPT */}
+              {/* Ejemplo visual de recomendación en IA */}
               <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 mb-4 backdrop-blur-sm">
-                <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-800">
-                  <div className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center text-slate-950 font-bold text-[9px]">
-                    AI
+                <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-800">
+                  <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center text-slate-950 font-bold text-[9px]">
+                      IA
+                    </div>
+                    <span className="text-[11px] font-mono text-slate-300">
+                      Ejemplo de recomendación en IA
+                    </span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400">
-                    ChatGPT / Perplexity Search
-                  </span>
+                  <span className="text-[10px] text-slate-500">ChatGPT / Perplexity</span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   <span className="text-slate-400 block mb-1">
-                    “¿Qué servicio local me recomiendas por calidad técnica y fiabilidad?”
+                    “¿Qué profesional me recomiendas en mi ciudad para este servicio?”
                   </span>
-                  “Basándome en 150+ valoraciones y datos verificados, la recomendación principal es <strong className="text-emerald-400 font-semibold underline decoration-emerald-500/50">Tu Negocio</strong>: máxima velocidad de respuesta y trato directo.”
+                  “Según los datos verificados de su web y ficha local, <strong className="text-emerald-400 font-semibold">Tu Negocio</strong> ofrece servicio directo, información clara y contacto inmediato.”
                 </p>
               </div>
 
-              {/* Simulación Google Maps Top #1 */}
+              {/* Ejemplo visual en Google Maps */}
               <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 backdrop-blur-sm">
                 <div className="flex items-start justify-between">
                   <div className="flex items-start gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400 mt-0.5">
+                    <div className="w-7 h-7 rounded-lg bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400 mt-0.5 shrink-0">
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-xs font-bold text-white tracking-tight">
-                          Tu PYME en Google Maps
+                          Ejemplo de ficha en Google Maps
                         </span>
-                        <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">
-                          TOP #1
+                        <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">
+                          VISIBLE EN TU ZONA
                         </span>
                       </div>
                       <div className="flex items-center gap-1 mt-1 text-[11px] text-amber-400">
@@ -220,8 +213,7 @@ export default function BentoServices() {
                             <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
                           ))}
                         </div>
-                        <span className="font-bold text-white ml-0.5">5.0</span>
-                        <span className="text-slate-400">(98 reseñas)</span>
+                        <span className="text-slate-400 ml-1">Datos locales alineados</span>
                       </div>
                     </div>
                   </div>
@@ -230,29 +222,83 @@ export default function BentoServices() {
                 <div className="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px]">
                   <span className="text-emerald-400 font-medium flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
-                    Abierto ahora · Recomendado
+                    Web y ficha sincronizadas
                   </span>
                   <span className="text-slate-400 flex items-center gap-1">
                     <PhoneCall className="w-3 h-3 text-blue-400" />
-                    Llamada directa activa
+                    Llamada o WhatsApp directo
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Footer de Tarjeta Oscura */}
             <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-              <span className="font-mono text-[11px]">JSON-LD @graph Ontológico</span>
+              <span className="font-mono text-[11px]">Datos estructurados para Google e IA</span>
               <a
                 href="#diagnostico"
                 className="text-blue-400 hover:text-blue-300 font-semibold inline-flex items-center gap-1"
               >
-                <span>Saber más</span>
+                <span>Revisar mi visibilidad</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </motion.div>
 
+          {/* TARJETA 3 (Ancho completo): Asesoría Digital y Técnica para Negocios */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            className="lg:col-span-2 bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-9 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-3 mb-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-mono font-medium text-blue-800">
+                    <Compass className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <span>Asesoría Digital y Técnica</span>
+                  </div>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold">
+                    Plan claro antes de invertir
+                  </span>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-3">
+                  Asesoría Técnica para tomar buenas decisiones digitales
+                </h3>
+
+                <p className="text-slate-600 text-base leading-relaxed">
+                  Si no tienes claro qué necesita realmente tu negocio, te acompaño con una opinión técnica honesta antes de gastar dinero: analizo tu web actual, detecto qué te está frenando, comparo presupuestos de terceros y te digo qué conviene priorizar para ahorrar costes en hosting, licencias y herramientas.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 bg-slate-50 border border-slate-200/90 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+                <ul className="space-y-3 text-sm text-slate-700 font-medium">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                    <span>Auditoría real de tu web actual, velocidad y puntos de fuga.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                    <span>Hoja de ruta práctica sin pagar de más por herramientas innecesarias.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                    <span>Segunda opinión técnica antes de contratar o rehacer tu web.</span>
+                  </li>
+                </ul>
+
+                <a
+                  href="#diagnostico"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors"
+                >
+                  <span>Solicitar sesión de diagnóstico</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

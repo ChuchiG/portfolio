@@ -1,30 +1,25 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import BentoServices from "@/components/BentoServices";
+import CaseStudies from "@/components/CaseStudies";
 import BeforeAfter from "@/components/BeforeAfter";
+import ProcessSection from "@/components/ProcessSection";
 import FAQSection from "@/components/FAQSection";
 import DiagnosticCTA from "@/components/DiagnosticCTA";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <main className="min-h-screen flex flex-col bg-[#F8FAFC] bg-grid-subtle relative selection:bg-[#0F172A] selection:text-white">
-      {/* Navegación flotante fija superior */}
       <Navbar />
-
-      {/* Hero Section: 12 columnas con retrato 4:5 y badges de cristal */}
       <HeroSection />
-
-      {/* Bento Grid: Tarjeta blanca 2 cols (0.4s) + Tarjeta oscura 1 col (GEO & Maps) */}
       <BentoServices />
-
-      {/* Comparativa Interactiva con Slider arrastrable */}
+      <CaseStudies />
       <BeforeAfter />
-
-      {/* Preguntas Frecuentes & Objeciones de PYMEs (Sincronizado con Schema FAQPage RAG) */}
+      <ProcessSection />
       <FAQSection />
-
-      {/* Consola Final de Diagnóstico & Selector de Píldoras Conectada a Server Action */}
       <DiagnosticCTA />
+      <Footer />
     </main>
   );
 }

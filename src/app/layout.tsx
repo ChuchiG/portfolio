@@ -19,24 +19,24 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jesusgajate.dev"),
-  title: "Jesús Gajate | Webs ultrarrápidas que posicionan en Google y en la IA",
+  title:
+    "Jesús Gajate | Desarrollo Web y Asesoría Digital para PYMEs y Autónomos",
   description:
-    "Desarrollo de aplicaciones web de alto impacto con Next.js, Core Web Vitals 100/100 (LCP < 0.4s) y arquitectura ontológica GEO para motores de búsqueda generativa (Perplexity, ChatGPT, Google AI Overviews).",
+    "Desarrollo web a medida con Next.js, migraciones desde WordPress, asesoría técnica y posicionamiento en Google Maps e IA (GEO) para PYMEs y autónomos. Trato directo desde Salamanca a toda España.",
   keywords: [
     "Jesús Gajate",
-    "Desarrollo Web a Medida",
-    "SEO Local",
+    "Desarrollo web para PYMEs",
+    "Webs para autónomos",
+    "Asesoría técnica web",
+    "Migración WordPress a Next.js",
+    "SEO Local Salamanca",
     "GEO motores IA",
-    "Generative Engine Optimization",
-    "Next.js App Router",
-    "Core Web Vitals",
-    "LCP < 0.4s",
-    "Consultoría Técnica PYMEs",
-    "JSON-LD @graph",
+    "Next.js",
+    "Consultoría digital negocios",
   ],
-  authors: [{ name: "Jesús Gajate Luna", url: "https://jesusgajate.dev" }],
-  creator: "Jesús Gajate Luna",
-  publisher: "Jesús Gajate Luna",
+  authors: [{ name: "Jesús Ángel Gajate Luna", url: "https://jesusgajate.dev" }],
+  creator: "Jesús Ángel Gajate Luna",
+  publisher: "Jesús Ángel Gajate Luna",
   alternates: {
     canonical: "https://jesusgajate.dev",
   },
@@ -44,25 +44,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     url: "https://jesusgajate.dev",
-    siteName: "Jesús Gajate - Tech Architecture & GEO",
-    title: "Jesús Gajate | Webs ultrarrápidas que posicionan en Google y en la IA",
+    siteName: "Jesús Gajate · Desarrollo Web y Asesoría Digital",
+    title:
+      "Jesús Gajate | Webs rápidas, migraciones y asesoría para PYMEs y autónomos",
     description:
-      "Webs a medida para PYMEs que cargan en menos de 0.4s y dominan la recomendación en ChatGPT, Perplexity y Google Maps.",
-    images: [
-      {
-        url: "/hero-developer.jpg",
-        width: 1200,
-        height: 1500,
-        alt: "Jesús Gajate - Senior Frontend & Technical GEO Engineer",
-      },
-    ],
+      "Desarrollo web a medida, migraciones desde WordPress lento, asesoría digital y posicionamiento en Google e IA con trato directo.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jesús Gajate | Webs ultrarrápidas que posicionan en Google y en la IA",
+    title:
+      "Jesús Gajate | Desarrollo Web y Asesoría Digital para PYMEs y Autónomos",
     description:
-      "Webs que cargan en menos de 0.4s y dominan la recuperación de respuestas en motores de IA y búsqueda tradicional.",
-    images: ["/hero-developer.jpg"],
+      "Webs rápidas en Next.js, migración desde WordPress, asesoría técnica y visibilidad en Google y motores de IA.",
   },
   robots: {
     index: true,
@@ -92,7 +85,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Modelado Ontológico Unificado bajo @graph (Directivas GEO & RAG y SEO Técnico)
+  // Modelado Ontológico Unificado bajo @graph (GEO & SEO Técnico)
   const jsonLdGraph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -100,8 +93,9 @@ export default function RootLayout({
         "@type": "WebSite",
         "@id": "https://jesusgajate.dev/#website",
         "url": "https://jesusgajate.dev",
-        "name": "Jesús Gajate Portfolio & Technical Lab",
-        "description": "Portafolio y servicios de arquitectura web fullstack, SEO técnico y optimización para motores generativos (GEO).",
+        "name": "Jesús Gajate · Desarrollo Web y Asesoría Digital",
+        "description":
+          "Desarrollo web a medida, migraciones desde WordPress, SEO local, optimización para motores de IA (GEO) y asesoría digital para PYMEs y autónomos.",
         "publisher": {
           "@id": "https://jesusgajate.dev/#person",
         },
@@ -110,72 +104,79 @@ export default function RootLayout({
       {
         "@type": "Person",
         "@id": "https://jesusgajate.dev/#person",
-        "name": "Jesús Gajate Luna",
-        "jobTitle": "Senior Frontend & UX Engineer · Technical GEO/SEO Architect",
+        "name": "Jesús Ángel Gajate Luna",
+        "jobTitle": "Desarrollador Web Fullstack & Consultor Técnico (SEO / GEO)",
         "url": "https://jesusgajate.dev",
         "image": "https://jesusgajate.dev/hero-developer.jpg",
+        "email": "mailto:chuchigajate@hotmail.com",
+        "telephone": "+34 691 058 309",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Salamanca",
+          "addressCountry": "ES",
+        },
         "sameAs": [
           "https://github.com/ChuchiG",
-          "https://linkedin.com/in/jesusgajate",
+          "https://www.linkedin.com/in/jesus-angel-gajate-luna",
         ],
         "knowsAbout": [
-          "Next.js App Router",
+          "Next.js",
+          "React & TypeScript",
+          "Migración de WordPress a Next.js",
+          "SEO Local y Google Maps",
           "Generative Engine Optimization (GEO)",
-          "Retrieval-Augmented Generation (RAG)",
-          "Core Web Vitals Optimization",
-          "Ontological JSON-LD Graphs",
-          "React 19 & TypeScript",
-          "Fullstack Engineering",
+          "Asesoría Digital para PYMEs y Autónomos",
+          "Core Web Vitals",
         ],
       },
       {
         "@type": "ProfessionalService",
         "@id": "https://jesusgajate.dev/#service",
-        "name": "Jesús Gajate · Consultoría y Desarrollo Web a Medida & GEO",
+        "name": "Jesús Gajate · Desarrollo Web, SEO/GEO y Asesoría para Negocios",
         "provider": {
           "@id": "https://jesusgajate.dev/#person",
         },
         "url": "https://jesusgajate.dev",
-        "areaServed": {
-          "@type": "AdministrativeArea",
-          "name": "España y Global",
-        },
+        "email": "chuchigajate@hotmail.com",
+        "telephone": "+34 691 058 309",
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Salamanca",
+          },
+          {
+            "@type": "Country",
+            "name": "España",
+          },
+        ],
         "serviceType": [
-          "Desarrollo Web a Medida",
-          "SEO Local",
-          "GEO para motores de IA",
-          "Consultoría Técnica",
+          "Web a Medida / Migración",
+          "SEO Local y Posicionamiento IA",
+          "Asesoría Digital y Técnica",
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "@id": "https://jesusgajate.dev/#offers",
-          "name": "Catálogo de Servicios Técnicos para PYMEs",
+          "name": "Servicios para PYMEs y Autónomos",
           "itemListElement": [
             {
               "@type": "Offer",
               "@id": "https://jesusgajate.dev/#offer-web",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Desarrollo Web a Medida",
-                "description": "Aplicaciones y webs corporativas en Next.js y React 19, con Core Web Vitals 100/100 y LCP inferior a 0.4s para máxima conversión.",
+                "name": "Web a Medida y Migración desde WordPress",
+                "description":
+                  "Creación de webs rápidas desde cero y migración de webs en WordPress con plugins problemáticos hacia arquitectura moderna en Next.js.",
               },
             },
             {
               "@type": "Offer",
-              "@id": "https://jesusgajate.dev/#offer-seolocal",
+              "@id": "https://jesusgajate.dev/#offer-seo-geo",
               "itemOffered": {
                 "@type": "Service",
-                "name": "SEO Local",
-                "description": "Posicionamiento en Google Maps, optimización de ficha de empresa y captación de llamadas directas en el área geográfica de influencia.",
-              },
-            },
-            {
-              "@type": "Offer",
-              "@id": "https://jesusgajate.dev/#offer-geo",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "GEO para motores de IA",
-                "description": "Generative Engine Optimization para indexación semántica fáctica y recomendación preferente en ChatGPT, Perplexity y Google AI Overviews.",
+                "name": "SEO Local y Posicionamiento en IA (GEO)",
+                "description":
+                  "Optimización técnica para Google Maps, búsquedas locales y recomendación en asistentes de IA como ChatGPT, Perplexity y Google AI Overviews.",
               },
             },
             {
@@ -183,8 +184,9 @@ export default function RootLayout({
               "@id": "https://jesusgajate.dev/#offer-consulting",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Consultoría Técnica",
-                "description": "Auditorías de arquitectura web, erradicación de código inflado, diagnóstico de Core Web Vitals y migración desde plantillas lentas.",
+                "name": "Asesoría Digital y Técnica para Negocios",
+                "description":
+                  "Auditoría honesta de webs existentes, planificación técnica antes de invertir, optimización de costes en herramientas/hosting y acompañamiento directo.",
               },
             },
           ],
@@ -206,14 +208,16 @@ export default function RootLayout({
         "@type": "WebPage",
         "@id": "https://jesusgajate.dev/#webpage",
         "url": "https://jesusgajate.dev",
-        "name": "Jesús Gajate | Webs ultrarrápidas que posicionan en Google y en la IA",
+        "name":
+          "Jesús Gajate | Desarrollo Web y Asesoría Digital para PYMEs y Autónomos",
         "isPartOf": {
           "@id": "https://jesusgajate.dev/#website",
         },
         "about": {
           "@id": "https://jesusgajate.dev/#person",
         },
-        "description": "Sistemas web concebidos para cargar en menos de 0.4s y ser recuperados prioritariamente por motores de búsqueda generativa.",
+        "description":
+          "Webs rápidas a medida, migraciones desde WordPress y asesoría técnica para PYMEs y autónomos.",
         "inLanguage": "es-ES",
       },
     ],

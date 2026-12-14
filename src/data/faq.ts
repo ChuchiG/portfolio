@@ -7,33 +7,50 @@ export interface FAQItem {
 
 export const FAQ_ITEMS: FAQItem[] = [
   {
-    id: "pyme-vs-wordpress",
-    question: "¿Por qué una web en Next.js a medida es más rentable para mi PYME que una plantilla en WordPress?",
-    answer: "Las plantillas en WordPress acumulan plugins pesados, vulnerabilidades constantes y tiempos de carga superiores a 3 segundos, provocando que más del 70% de las visitas móviles abandonen la página sin contactar. Una arquitectura a medida en Next.js elimina código superfluo, entrega un LCP inferior a 0.4s y maximiza la conversión de presupuestos sin cuotas de licencias caídas ni mantenimiento forzoso.",
-    highlight: "LCP < 0.4s y 0 plugins lentos",
+    id: "web-medida-vs-wordpress",
+    question:
+      "¿Por qué una web a medida funciona mejor para mi negocio que una plantilla de WordPress?",
+    answer:
+      "Muchas webs hechas con plantillas acumulan decenas de plugins que las vuelven lentas en móvil, se desconfiguran con las actualizaciones y acaban dando problemas de seguridad. Al desarrollar tu web a medida con tecnología moderna (Next.js), elimino todo el peso innecesario para que cargue al instante, transmita una imagen profesional y no tengas que estar arreglando plugins rotos.",
+    highlight: "Sin plugins que se rompan ni cargas lentas",
+  },
+  {
+    id: "presupuesto-a-medida",
+    question: "¿Cómo se calcula el presupuesto de una web o una asesoría?",
+    answer:
+      "Cada negocio tiene necesidades distintas, por eso no trabajo con precios cerrados genéricos antes de ver tu caso. Primero reviso tu web actual o tu idea de forma gratuita y, en menos de 24 horas, te entrego una propuesta clara con alcance, plazo y presupuesto cerrado según la tarea concreta, sin sorpresas ni letras pequeñas.",
+    highlight: "Diagnóstico gratuito y presupuesto cerrado antes de empezar",
+  },
+  {
+    id: "editar-contenidos",
+    question:
+      "¿Podré cambiar textos, fotos o precios yo mismo sin saber programar?",
+    answer:
+      "Sí. Si tu negocio necesita actualizar tarifas, horarios, servicios o entradas con frecuencia, dejo preparada una forma sencilla para que edites tus contenidos sin tocar código. Y si prefieres una web corporativa estable que apenas cambia y quieres delegar cambios puntuales, también te doy soporte directo sin atarte a cuotas mensuales.",
+    highlight: "Autonomía para editar o soporte puntual bajo demanda",
   },
   {
     id: "que-es-geo-ia",
-    question: "¿Qué es el posicionamiento GEO y cómo consigue que ChatGPT y Perplexity recomienden mi negocio?",
-    answer: "Generative Engine Optimization (GEO) es la evolución del SEO clásico para motores de búsqueda generativa (Google AI Overviews, Perplexity y ChatGPT Search). Modelamos la ontología de tu web mediante grafos JSON-LD @graph y datos fácticos verificables para que, cuando un usuario pregunte a un asistente de IA por servicios en tu zona geográfica, el modelo cite tu empresa como la opción recomendada #1.",
-    highlight: "Citación prioritaria en motores de IA",
+    question:
+      "¿Cómo consigues que mi negocio aparezca en Google y en ChatGPT o Perplexity?",
+    answer:
+      "Combino el SEO local tradicional (optimización técnica y sincronización con Google Maps para que te encuentren en tu ciudad) con optimización para motores de IA (GEO). Estructuro los datos de tu negocio de forma clara y verificable para que tanto Google como herramientas como ChatGPT o Perplexity entiendan exactamente qué haces, dónde trabajas y por qué recomendarte.",
+    highlight: "Visible en Google Maps y en respuestas de IA",
   },
   {
-    id: "plazos-y-garantia-velocidad",
-    question: "¿Cuánto tiempo requiere el desarrollo y qué garantía de velocidad real (LCP < 0.4s) ofrecéis?",
-    answer: "Un proyecto web completo para PYME se entrega habitualmente entre 2 y 4 semanas con comunicación directa de ingeniería. La velocidad de 0.4s se garantiza mediante prerrenderizado estático (SSG), compresión moderna de activos, optimización de fuentes sin recálculos de layout (CLS 0.0) y exclusión de scripts bloqueantes en el navegador del cliente.",
-    highlight: "Entrega en 2-4 semanas con 100/100 Core Web Vitals",
+    id: "plazos-y-tiempo-cliente",
+    question:
+      "¿Cuánto tarda un proyecto y cuánto tiempo mío va a requerir?",
+    answer:
+      "Una asesoría técnica suele resolverse en pocos días tras revisar tu situación, y un desarrollo web o migración habitual tarda entre 2 y 4 semanas. Me encargo de la parte técnica de principio a fin: contigo solo necesito una breve toma de contacto inicial y revisar los avances clave para que no pierdas horas de tu trabajo diario.",
+    highlight: "Entrega habitual en 2–4 semanas con mínima fricción",
   },
   {
-    id: "mantenimiento-y-propiedad",
-    question: "¿Tendré que pagar cuotas obligatorias de mantenimiento o depender de agencias para siempre?",
-    answer: "No. El código fuente y el proyecto son 100% de tu propiedad. Al desplegarse sobre infraestructuras cloud modernas de borde como Vercel o servidores estáticos, el coste de infraestructura suele ser gratuito o inferior a 15 €/mes, sin necesidad de pagar renovaciones obligatorias de plugins ni soporte mensual forzoso.",
-    highlight: "Propiedad 100% tuya y sin costes ocultos",
-  },
-  {
-    id: "seo-local-google-maps",
-    question: "¿Cómo se conecta el SEO Local con Google Maps y la generación de llamadas directas?",
-    answer: "Sincronizamos la arquitectura semántica local de tu web (Nombre, Dirección y Teléfono exactos) con tu perfil de Google Business Profile y marcado Schema LocalBusiness. Esto catapulta tu negocio al Top #1 de Google Maps (Local Pack) facilitando que los clientes te llamen en 1 clic desde el móvil.",
-    highlight: "Top #1 en Google Maps y llamadas en 1 clic",
+    id: "propiedad-y-cuotas",
+    question:
+      "¿Tendré que pagar cuotas mensuales obligatorias o depender siempre de alguien?",
+    answer:
+      "No. La web y su código son 100% tuyos desde el primer día. Al apoyarse en infraestructura cloud moderna, el alojamiento para la mayoría de webs de PYMEs y autónomos es gratuito o tiene un coste muy reducido (habitualmente menos de 15 €/mes solo si tu tráfico crece mucho), sin cuotas obligatorias de mantenimiento.",
+    highlight: "Propiedad 100% tuya y cero permanencia",
   },
 ];

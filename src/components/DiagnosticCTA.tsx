@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
-  Terminal,
+  MessageSquareText,
   ArrowRight,
   ShieldCheck,
   Loader2,
@@ -12,27 +13,43 @@ import {
   Globe,
   Mail,
   AlertCircle,
+  MessageCircle,
 } from "lucide-react";
 import { submitDiagnosticRequest } from "@/app/actions/contact";
 
 export default function DiagnosticCTA() {
   const [selectedServices, setSelectedServices] = useState<string[]>([
-    "Web a Medida",
+    "Web a Medida / Migración",
   ]);
   const [contactValue, setContactValue] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
+  const [companyWebsite, setCompanyWebsite] = useState(""); // Honeypot
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [fieldErrors, setFieldErrors] = useState<{
     services?: string;
     contact?: string;
     websiteUrl?: string;
+    privacy?: string;
   }>({});
   const [generalError, setGeneralError] = useState<string>("");
 
   const serviceOptions = [
-    { id: "Web a Medida", label: "Web a Medida", desc: "Next.js ultrarrápida (0.4s)" },
-    { id: "SEO Local / IA", label: "SEO Local / IA", desc: "Perplexity & Google Maps Top 1" },
-    { id: "Consultoría Técnica", label: "Consultoría Técnica", desc: "Auditoría Core Web Vitals" },
+    {
+      id: "Web a Medida / Migración",
+      label: "Web a Medida / Migración",
+      desc: "Desde cero o salir de WordPress",
+    },
+    {
+      id: "SEO Local y Posicionamiento IA",
+      label: "SEO Local y Posicionamiento IA",
+      desc: "Google Maps, ChatGPT y Perplexity",
+    },
+    {
+      id: "Asesoría Digital y Técnica",
+      label: "Asesoría Digital y Técnica",
+      desc: "Auditoría y plan antes de invertir",
+    },
   ];
 
   const toggleService = (id: string) => {
@@ -51,8 +68,22 @@ export default function DiagnosticCTA() {
     setFieldErrors({});
     setGeneralError("");
 
+    const clientErrors: {
+      contact?: string;
+      privacy?: string;
+    } = {};
+
     if (!contactValue.trim()) {
-      setFieldErrors({ contact: "Por favor, introduce tu email o teléfono de contacto." });
+      clientErrors.contact =
+        "Por favor, introduce tu email o teléfono de contacto.";
+    }
+    if (!acceptedPrivacy) {
+      clientErrors.privacy =
+        "Debes aceptar la política de privacidad para enviar tu solicitud.";
+    }
+
+    if (Object.keys(clientErrors).length > 0) {
+      setFieldErrors(clientErrors);
       return;
     }
 
@@ -63,6 +94,8 @@ export default function DiagnosticCTA() {
         services: selectedServices,
         contact: contactValue,
         websiteUrl: websiteUrl || undefined,
+        acceptedPrivacy,
+        companyWebsite,
       });
 
       if (response.success) {
@@ -78,33 +111,60 @@ export default function DiagnosticCTA() {
       }
     } catch {
       setStatus("idle");
-      setGeneralError("Ocurrió un error inesperado al procesar la solicitud. Por favor, inténtalo de nuevo.");
+      setGeneralError(
+        "Ocurrió un error inesperado al procesar la solicitud. Por favor, inténtalo de nuevo o escríbeme por WhatsApp."
+      );
     }
   };
 
+  const whatsappMessage = encodeURIComponent(
+    "Hola Jesús, me gustaría pedir un diagnóstico gratuito para mi web / negocio."
+  );
+
   return (
-    <section id="diagnostico" className="pt-10 pb-[25px] md:pt-14 md:pb-[57px] relative overflow-hidden">
+    <section
+      id="diagnostico"
+      className="pt-12 pb-16 md:pt-16 md:pb-24 relative overflow-hidden"
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-        
         {/* Cabecera */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 mb-4 shadow-sm">
-            <Terminal className="w-3.5 h-3.5 text-[#10B981]" />
+            <MessageSquareText className="w-3.5 h-3.5 text-[#10B981]" />
             <span className="text-xs font-semibold text-emerald-800 tracking-wide uppercase font-mono">
-              Consola de Diagnóstico & Propuesta
+              Diagnóstico y Propuesta Gratuita
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-            Descubre el potencial de tu negocio en 24 horas
+            Cuéntame qué necesita tu negocio y te respondo en 24 horas
           </h2>
           <p className="text-slate-600 text-base sm:text-lg mt-3 leading-relaxed">
-            Sin rodeos comerciales ni comerciales intermedios. Analizamos tu velocidad, tu presencia en motores de IA y te entregamos un plan de acción a medida.
+            Sin rodeos ni comerciales intermedios. Analizo tu web o tu idea y te entrego un diagnóstico claro y un presupuesto cerrado según la tarea, sin compromiso.
           </p>
+
+          {/* Canales rápidos directos */}
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <a
+              href={`https://wa.me/34691058309?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Escribir por WhatsApp (691 058 309)</span>
+            </a>
+            <a
+              href="mailto:chuchigajate@hotmail.com?subject=Diagnóstico%20web%20para%20mi%20negocio"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold shadow-sm transition-colors"
+            >
+              <Mail className="w-4 h-4 text-[#2563EB]" />
+              <span>chuchigajate@hotmail.com</span>
+            </a>
+          </div>
         </div>
 
-        {/* Tarjeta de Cristal con Glasmorfismo Táctil Estricto */}
-        <div className="bg-white/80 backdrop-blur-xl border border-white shadow-xl rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
-          
+        {/* Tarjeta del formulario */}
+        <div className="bg-white/85 backdrop-blur-xl border border-white shadow-xl rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
           <AnimatePresence mode="wait">
             {status === "success" ? (
               <motion.div
@@ -121,7 +181,8 @@ export default function DiagnosticCTA() {
                   ¡Diagnóstico solicitado correctamente!
                 </h3>
                 <p className="text-slate-600 max-w-md mx-auto text-sm leading-relaxed mb-6">
-                  Hemos registrado tus servicios seleccionados (<strong>{selectedServices.join(", ")}</strong>). Revisaremos tus datos y te contactaremos en menos de 24 horas laborables con un informe técnico preliminary sin compromiso.
+                  He recibido tu consulta sobre{" "}
+                  <strong>{selectedServices.join(", ")}</strong>. Revisaré tu caso y me pondré en contacto contigo en menos de 24 horas laborables con un análisis preliminar sin compromiso.
                 </p>
                 <button
                   type="button"
@@ -129,11 +190,12 @@ export default function DiagnosticCTA() {
                     setStatus("idle");
                     setContactValue("");
                     setWebsiteUrl("");
-                    setSelectedServices(["Web a Medida"]);
+                    setAcceptedPrivacy(false);
+                    setSelectedServices(["Web a Medida / Migración"]);
                   }}
                   className="px-6 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-colors cursor-pointer"
                 >
-                  Configurar otra consulta
+                  Enviar otra consulta
                 </button>
               </motion.div>
             ) : (
@@ -142,7 +204,8 @@ export default function DiagnosticCTA() {
                 onSubmit={handleSubmit}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="space-y-8"
+                className="space-y-7"
+                noValidate
               >
                 {generalError && (
                   <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
@@ -151,11 +214,25 @@ export default function DiagnosticCTA() {
                   </div>
                 )}
 
-                {/* Paso 1: Píldoras interactivas */}
+                {/* Honeypot invisible anti-bots */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="companyWebsite">Empresa web</label>
+                  <input
+                    id="companyWebsite"
+                    name="companyWebsite"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={companyWebsite}
+                    onChange={(e) => setCompanyWebsite(e.target.value)}
+                  />
+                </div>
+
+                {/* Paso 1: Servicios */}
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <label className="block text-xs font-bold font-mono uppercase tracking-wider text-slate-700">
-                      1. Selecciona lo que tu PYME necesita optimizar:
+                      1. ¿En qué puedo ayudar a tu negocio?
                     </label>
                     {fieldErrors.services && (
                       <span className="text-xs font-semibold text-red-600">
@@ -177,16 +254,20 @@ export default function DiagnosticCTA() {
                               : "bg-white/90 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-white"
                           }`}
                         >
-                          <div className="flex items-center justify-between mb-2">
-                            <span className="text-sm font-extrabold tracking-tight">
+                          <div className="flex items-start justify-between gap-2 mb-2">
+                            <span className="text-sm font-extrabold tracking-tight leading-snug">
                               {opt.label}
                             </span>
                             <div
-                              className={`w-4 h-4 rounded-full flex items-center justify-center ${
-                                isActive ? "bg-[#10B981] text-white" : "border border-slate-300"
+                              className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                                isActive
+                                  ? "bg-[#10B981] text-white"
+                                  : "border border-slate-300"
                               }`}
                             >
-                              {isActive && <CheckCircle2 className="w-3.5 h-3.5 stroke-[3]" />}
+                              {isActive && (
+                                <CheckCircle2 className="w-3.5 h-3.5 stroke-[3]" />
+                              )}
                             </div>
                           </div>
                           <span
@@ -202,7 +283,7 @@ export default function DiagnosticCTA() {
                   </div>
                 </div>
 
-                {/* Paso 2: Datos de Contacto */}
+                {/* Paso 2: Datos de contacto */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
@@ -223,12 +304,17 @@ export default function DiagnosticCTA() {
                         onChange={(e) => {
                           setContactValue(e.target.value);
                           if (fieldErrors.contact) {
-                            setFieldErrors((prev) => ({ ...prev, contact: undefined }));
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              contact: undefined,
+                            }));
                           }
                         }}
                         placeholder="ejemplo@tunegocio.es o 600 000 000"
                         className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white border text-slate-900 text-sm font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent transition-all shadow-sm ${
-                          fieldErrors.contact ? "border-red-400 ring-1 ring-red-400" : "border-slate-200"
+                          fieldErrors.contact
+                            ? "border-red-400 ring-1 ring-red-400"
+                            : "border-slate-200"
                         }`}
                       />
                     </div>
@@ -257,12 +343,17 @@ export default function DiagnosticCTA() {
                         onChange={(e) => {
                           setWebsiteUrl(e.target.value);
                           if (fieldErrors.websiteUrl) {
-                            setFieldErrors((prev) => ({ ...prev, websiteUrl: undefined }));
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              websiteUrl: undefined,
+                            }));
                           }
                         }}
                         placeholder="www.tunegocio.com"
                         className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white border text-slate-900 text-sm font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent transition-all shadow-sm ${
-                          fieldErrors.websiteUrl ? "border-red-400 ring-1 ring-red-400" : "border-slate-200"
+                          fieldErrors.websiteUrl
+                            ? "border-red-400 ring-1 ring-red-400"
+                            : "border-slate-200"
                         }`}
                       />
                     </div>
@@ -274,8 +365,43 @@ export default function DiagnosticCTA() {
                   </div>
                 </div>
 
-                {/* Paso 3: Botón de Envío Azul Real (#2563EB) */}
-                <div className="pt-2">
+                {/* Aceptación RGPD */}
+                <div className="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4">
+                  <label className="flex items-start gap-3 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={acceptedPrivacy}
+                      onChange={(e) => {
+                        setAcceptedPrivacy(e.target.checked);
+                        if (fieldErrors.privacy) {
+                          setFieldErrors((prev) => ({
+                            ...prev,
+                            privacy: undefined,
+                          }));
+                        }
+                      }}
+                      className="mt-1 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] cursor-pointer"
+                    />
+                    <span className="text-xs text-slate-600 leading-relaxed">
+                      He leído y acepto la{" "}
+                      <Link
+                        href="/politica-de-privacidad"
+                        className="font-bold text-[#2563EB] underline hover:text-blue-700"
+                      >
+                        Política de Privacidad
+                      </Link>
+                      . Responsable: Jesús Ángel Gajate Luna · Finalidad: responder a tu solicitud de diagnóstico o asesoría · Sin cesiones comerciales ni spam.
+                    </span>
+                  </label>
+                  {fieldErrors.privacy && (
+                    <p className="text-[11px] font-semibold text-red-600 mt-2">
+                      {fieldErrors.privacy}
+                    </p>
+                  )}
+                </div>
+
+                {/* Botón de envío */}
+                <div>
                   <button
                     type="submit"
                     disabled={status === "loading"}
@@ -284,43 +410,36 @@ export default function DiagnosticCTA() {
                     {status === "loading" ? (
                       <>
                         <Loader2 className="w-5 h-5 animate-spin" />
-                        <span>Auditando arquitectura previa...</span>
+                        <span>Enviando solicitud...</span>
                       </>
                     ) : (
                       <>
-                        <span>Solicitar Diagnóstico Técnico Gratuito</span>
+                        <span>Solicitar Diagnóstico Gratuito</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                       </>
                     )}
                   </button>
                 </div>
 
-                {/* Micro-Social Proof y Garantías */}
-                <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs font-semibold text-slate-500">
+                {/* Garantías */}
+                <div className="flex flex-wrap items-center justify-center gap-6 pt-2 text-xs font-semibold text-slate-500">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                    Respuesta garantizada en &lt; 24h
+                    Respuesta en &lt; 24h
                   </span>
                   <span className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
-                    Trato directo con el Ingeniero
+                    Trato directo conmigo
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Zap className="w-4 h-4 text-[#2563EB]" />
-                    Sin permanencia ni costes ocultos
+                    Presupuesto cerrado sin compromiso
                   </span>
                 </div>
               </motion.form>
             )}
           </AnimatePresence>
-
         </div>
-
-        {/* Footer simple integrado */}
-        <div className="text-center mt-12 text-xs text-slate-500 font-medium">
-          <p>© 2026 Jesús Gajate Luna · Senior Frontend & UX Engineer · Next.js & GEO Architecture</p>
-        </div>
-
       </div>
     </section>
   );

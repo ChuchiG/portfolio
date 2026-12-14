@@ -1,55 +1,54 @@
 export async function GET() {
-  const content = `# Jesús Gajate Luna — Senior Frontend & Technical GEO/SEO Engineer
-> Desarrollo web ultrarrápido con Next.js (LCP < 0.4s), posicionamiento SEO Local en Google Maps y Generative Engine Optimization (GEO) para recomendación prioritaria en ChatGPT, Perplexity y Google AI Overviews.
+  const content = `# Jesús Ángel Gajate Luna — Desarrollo Web y Asesoría Digital para PYMEs y Autónomos
+> Desarrollo web a medida con Next.js, migración desde WordPress lento, posicionamiento SEO Local y optimización para motores de IA (GEO), más asesoría técnica directa desde Salamanca para toda España.
 
-## Perfil Profesional
-- **Especialista**: Jesús Gajate Luna
-- **Rol**: Lead Fullstack Web Architect & Technical GEO/SEO Engineer
-- **Ubicación**: España (Servicio Global a PYMEs)
+## Perfil y Contacto Directo
+- **Responsable**: Jesús Ángel Gajate Luna
+- **Rol**: Desarrollador Web Fullstack y Consultor Técnico (SEO / GEO)
+- **Ubicación**: Salamanca, España (Servicio remoto a toda España)
 - **Sitio Web Oficial**: https://jesusgajate.dev
+- **Email**: chuchigajate@hotmail.com
+- **Teléfono / WhatsApp**: +34 691 058 309
+- **LinkedIn**: https://www.linkedin.com/in/jesus-angel-gajate-luna
+- **GitHub**: https://github.com/ChuchiG
 - **Canal de Diagnóstico**: https://jesusgajate.dev/#diagnostico
 
-## Propuesta de Valor para PYMEs
-Eliminamos los problemas estructurales de las plantillas lentas y los constructores pesados de WordPress (tiempos de carga superiores a 3 segundos, vulnerabilidades constantes y dependencia de decenas de plugins). Diseñamos arquitectura web a medida en Next.js y React 19 concebida para convertir visitas en llamadas y presupuestos cerrados desde el primer segundo.
+## Propuesta de Valor para PYMEs y Autónomos
+Ayudo a pequeños negocios, profesionales independientes y autónomos a dejar atrás webs lentas hechas con plantillas y plugins que se rompen tras cada actualización. Construyo webs rápidas y estables en Next.js y acompaño con asesoría técnica honesta, con trato directo de principio a fin, sin intermediarios comerciales ni cuotas mensuales obligatorias.
 
-Trato directo con el ingeniero técnico responsable del proyecto, sin intermediarios comerciales ni costes mensuales forzosos de licencias.
+## Catálogo de Servicios
 
-## Catálogo de Servicios (OfferCatalog)
+### 1. Web a Medida y Migración desde WordPress
+- **Descripción**: Creación de webs corporativas desde cero o migración limpia desde WordPress hacia Next.js y React.
+- **Beneficios**: Carga rápida en móvil, cero dependencia de decenas de plugins, estabilidad técnica y propiedad 100% del código para el cliente.
 
-### 1. Desarrollo Web a Medida
-- **Descripción**: Creación de aplicaciones y sitios web corporativos desde cero con Next.js App Router puro. Cero plantillas infladas, cero constructores lentos.
-- **Rendimiento**: Core Web Vitals 100/100, LCP garantizado inferior a 0.4s y CLS 0.0.
-- **Enfoque de Negocio**: Embudos de conversión directos para maximizar llamadas y solicitudes de presupuesto en dispositivos móviles.
+### 2. SEO Local y Posicionamiento en IA (GEO)
+- **Descripción**: Optimización para Google Maps (búsquedas locales) y motores generativos (ChatGPT Search, Perplexity y Google AI Overviews).
+- **Implementación**: Estructura semántica clara, datos estructurados JSON-LD @graph, /llms.txt y alineación fáctica del negocio.
 
-### 2. SEO Local y Google Maps
-- **Descripción**: Posicionamiento geográfico de alta relevancia en el Local Pack (Top #1 de Google Maps).
-- **Metodología**: Sincronización fáctica del NAP (Nombre, Dirección, Teléfono) con Google Business Profile y marcado Schema LocalBusiness.
-- **Impacto**: Generación de llamadas en 1 clic y captación de clientes de proximidad con intención de compra inmediata.
+### 3. Asesoría Digital y Técnica para Negocios
+- **Descripción**: Diagnóstico y acompañamiento antes o durante una inversión digital.
+- **Enfoque**: Auditoría de la web actual, hoja de ruta clara por prioridades, optimización de gastos en hosting o herramientas y criterios técnicos para evitar presupuestos inflados.
 
-### 3. GEO para Motores de IA (Generative Engine Optimization)
-- **Descripción**: Optimización semántica y arquitecturas RAG para motores de búsqueda generativa (ChatGPT Search, Perplexity AI, Claude y Google AI Overviews).
-- **Implementación**: Modelado ontológico formal mediante grafos JSON-LD @graph, Information Gain fáctico y gobernanza de rastreadores para citación preferente como negocio #1 en respuestas de IA.
+## Casos Reales Verificados
+- **Víctor Mesonero Fotografía** (https://victormesonero.com/ · Fotógrafo de bodas en Salamanca): Migración completa de WordPress a Next.js eliminando la dependencia de plugins. Testimonio real del cliente: "Estaba harto de tener que arreglar los plugins de WordPress cada vez que se rompían."
+- **Olimpiadas Maristas 2026** (https://olimpiadasmaristas.com/): Progressive Web App mobile-first con Next.js, TypeScript y Google Apps Script para horarios, resultados y medalleros en directo. Datos reales registrados en Google Analytics durante los 3 días del evento: más de 5.000 visitantes únicos, picos superiores a 1.500 usuarios activos simultáneos y 0 caídas. Métricas reales en Google PageSpeed (pagespeed.web.dev): 100/100 en SEO y Best Practices, carga inicial en 0,2 s y LCP de 0,5 s.
 
-### 4. Consultoría Técnica & Auditorías
-- **Descripción**: Diagnóstico profundo de arquitectura web, resolución de canibalización SEO, optimización de Core Web Vitals (LCP, INP, CLS) y migración limpia desde CMS obsoletos.
+## Condiciones y Presupuestos
+- **Presupuestos**: No hay tarifas cerradas genéricas sin revisar el caso. Tras un diagnóstico gratuito inicial, entrego un presupuesto cerrado y personalizado en menos de 24 horas según la tarea real.
+- **Plazos habituales**: Entre 2 y 4 semanas para proyectos web completos; asesorías técnicas resueltas en pocos días.
+- **Propiedad y cuotas**: 100% propiedad del cliente sin permanencia ni mantenimiento mensual obligatorio.
 
-## Métricas y Resultados Medios
-- **Tiempo de Carga Real (LCP)**: 0.4 segundos (frente a 4.2s de la media del sector).
-- **Google PageSpeed Móvil**: 100 / 100 puntos.
-- **Incremento en Solicitudes de Presupuesto**: +185% tras la optimización.
-- **Incremento en Llamadas Cualificadas Locales**: +210% mediante presencia en Top 1 de mapas y respuestas IA.
-- **Tasa de Rebote**: Reducción superior al 60% en tráfico móvil.
-
-## Preguntas Frecuentes y Políticas
-- **¿El código es propiedad de la PYME?**: Sí, 100% propiedad del cliente con entrega completa de repositorio.
-- **¿Hay cuotas mensuales obligatorias?**: No. Al usar infraestructura moderna de borde (Vercel o cloud estático), el coste de hosting es típicamente de 0 € a < 15 €/mes.
-- **¿Plazos habituales?**: Entrega habitual en 2 a 4 semanas con comunicación directa.
-
-## Puntos de Enlace Rápido (Quick Links)
-- Diagnóstico Técnico Gratuito: https://jesusgajate.dev/#diagnostico
-- Comparativa Antes / Después: https://jesusgajate.dev/#comparativa
-- Catálogo de Servicios: https://jesusgajate.dev/#servicios
-- Preguntas Frecuentes (FAQ): https://jesusgajate.dev/#faq
+## Enlaces del Sitio
+- Inicio: https://jesusgajate.dev/#hero
+- Servicios: https://jesusgajate.dev/#servicios
+- Proyectos Reales: https://jesusgajate.dev/#proyectos
+- Comparativa: https://jesusgajate.dev/#comparativa
+- Proceso de Trabajo: https://jesusgajate.dev/#proceso
+- Preguntas Frecuentes: https://jesusgajate.dev/#faq
+- Diagnóstico Gratuito: https://jesusgajate.dev/#diagnostico
+- Aviso Legal: https://jesusgajate.dev/aviso-legal
+- Política de Privacidad: https://jesusgajate.dev/politica-de-privacidad
 - Sitemap XML: https://jesusgajate.dev/sitemap.xml
 - Gobernanza de Bots: https://jesusgajate.dev/robots.txt
 `;

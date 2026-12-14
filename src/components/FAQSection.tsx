@@ -13,22 +13,21 @@ export default function FAQSection() {
   };
 
   return (
-    <section id="faq" className="pt-20 pb-10 md:pt-28 md:pb-14 relative bg-[#F8FAFC]">
+    <section id="faq" className="pt-16 pb-10 md:pt-24 md:pb-14 relative bg-[#F8FAFC]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        
         {/* Cabecera */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 mb-4 shadow-sm">
             <HelpCircle className="w-3.5 h-3.5 text-[#2563EB]" />
             <span className="text-xs font-semibold text-blue-800 tracking-wide uppercase font-mono">
-              Resolución Técnica de Dudas
+              Preguntas Frecuentes
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-            Todo lo que tu PYME necesita saber antes de empezar
+            Dudas habituales antes de empezar
           </h2>
           <p className="text-slate-600 text-base sm:text-lg mt-3 leading-relaxed">
-            Claridad total. Sin tecnicismos vacíos ni falsas promesas comerciales: respuestas directas a las dudas más habituales.
+            Respuestas directas para autónomos y PYMEs, sin tecnicismos innecesarios ni letra pequeña.
           </p>
         </div>
 
@@ -41,8 +40,8 @@ export default function FAQSection() {
                 key={item.id}
                 className={`rounded-2xl transition-all duration-300 border ${
                   isOpen
-                    ? "bg-white/80 backdrop-blur-xl border border-white shadow-xl ring-1 ring-slate-900/5"
-                    : "bg-white/70 border-slate-200/80 hover:border-slate-300 hover:bg-white shadow-sm"
+                    ? "bg-white/85 backdrop-blur-xl border-white shadow-xl ring-1 ring-slate-900/5"
+                    : "bg-white/75 border-slate-200/80 hover:border-slate-300 hover:bg-white shadow-sm"
                 }`}
               >
                 <button
@@ -90,7 +89,6 @@ export default function FAQSection() {
             );
           })}
         </div>
-
       </div>
     </section>
   );
